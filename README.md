@@ -66,13 +66,13 @@
 
 National Yang Ming Chiao Tung University (NYCU) is a public research university in Hsinchu and Taipei, Taiwan, formed in 2021 from the merger of National Yang-Ming University and National Chiao Tung University. Its programmable footprint is small but genuinely its own in one place: the NYCU OAuth service at id.nycu.edu.tw, an OAuth 2.0 (RFC 6749) authorization server run by the university's Information Technology Service Center that lets approved applications authenticate NYCU single sign-on users and read three consented identity attributes. It is documented publicly, in Chinese and English, with its own terms of service and issue tracker, and it is the only contract in this repo NYCU actually engineered. Everything else is a relationship rather than an interface the university wrote. NYCU self-hosts a Dataverse research-data repository and a DSpace institutional repository on its own network, and both expose an anonymous OAI-PMH 2.0 harvesting endpoint that is institution-operated — but the REST contracts underneath them belong to the Dataverse Project and DSpace, not to NYCU. Library discovery is an Ex Libris Primo tenancy. NYCU is a DataCite direct member in its own name, minting DOIs on prefix 10.57770 through its "NYCU Research Data Service" repository, and is registered in ROR. There is no central developer portal, no open-data portal, no course or timetable API, no OpenID Connect discovery document, and no publicly discoverable Shibboleth or SAML identity provider. The course registration and timetable systems are human web applications behind institutional login.
 
-**Areas:** Education · Higher Education · University · Taiwan · Identity · Authentication · SSO · Research Data · Institutional Repository · Library · Metadata · OAI-PMH
+**Areas:** Education · Higher Education · University · Taiwan · Identity · OAuth · Authentication · SSO · Research Data · Institutional Repository · Library · Metadata
 
 ## National Yang Ming Chiao Tung University on APIs.io
 
 Everything profiled for National Yang Ming Chiao Tung University is published on APIs.io rather than in this repository. Start at the provider page — **[apis.io/providers/nycu/](https://apis.io/providers/nycu/)** — or go straight to one of the APIs or properties below.
 
-### APIs (9)
+### APIs (10)
 
 - [NYCU Dataverse OAI-PMH Endpoint](https://apis.io/apis/nycu/dataverse-oai-pmh/) — Anonymous OAI-PMH 2.0 metadata-harvesting endpoint over the NYCU Dataverse research-data repository ("NYCU Dataverse Dataverse OAI Archive"). Verified with…
 - [NYCU Institutional Repository OAI-PMH Endpoint](https://apis.io/apis/nycu/ir-oai-pmh/) — Anonymous OAI-PMH 2.0 harvesting endpoint over the NYCU institutional repository (國立陽明交通大學機構典藏), running back to 2014. Verified with verb=Identify on…
@@ -83,32 +83,33 @@ Everything profiled for National Yang Ming Chiao Tung University is published on
 - [ROR Registration](https://apis.io/apis/nycu/ror/) — NYCU's entry in the Research Organization Registry, ROR ID 00se2k293 — the canonical machine-readable identifier for the institution as an organization, and…
 - [National Yang Ming Chiao Tung University Profile API](https://apis.io/apis/nycu/nycu-profile-api/) — Consented NYCU user identity attributes.
 - [National Yang Ming Chiao Tung University O Auth API](https://apis.io/apis/nycu/nycu-oauth-api/) — OAuth 2.0 authorization-code endpoints.
+- [NYCU Portal API](https://apis.io/apis/nycu/portal/) — Campus single entry portal providing access to university services.
 
 ### Published properties
 
 Each property below is a page on APIs.io carrying the machine-readable artifact and what it says.
 
-#### JSON Schema (4)
+#### Agentic access (1)
+
+Which operations an agent can call, which act, and which need a human in the loop.
+
+- [National Yang Ming Chiao Tung University Agentic Access](https://apis.io/agentic-access/nycu/nycu-agentic-access/)
+
+#### JSON Schema (5)
 
 The data models the API reads and writes.
 
-- [Moved to /providers/nycu/](https://apis.io/schemas/nycu/nycu-dataset/)
+- [Name](https://apis.io/schemas/nycu/nycu-name/)
 - [NYCU OAuth Profile](https://apis.io/schemas/nycu/nycu-oauth-profile/)
 - [NYCU OAuth Token Response](https://apis.io/schemas/nycu/nycu-oauth-token/)
-- [Moved to /providers/nycu/](https://apis.io/schemas/nycu/nycu-search-result/)
-
-#### JSON Structure (2)
-
-Data models expressed in JSON Structure.
-
-- [Moved to /providers/nycu/](https://apis.io/json-structure/nycu/nycu-dataset-structure/)
-- [Moved to /providers/nycu/](https://apis.io/json-structure/nycu/nycu-search-result-structure/)
+- [Profile](https://apis.io/schemas/nycu/nycu-profile/)
+- [Status](https://apis.io/schemas/nycu/nycu-status/)
 
 #### JSON-LD (1)
 
 Linked-data contexts for the provider's vocabulary.
 
-- [Moved to /providers/nycu/](https://apis.io/jsonld/nycu/nycu-context/)
+- [Nycu Context](https://apis.io/jsonld/nycu/nycu-context/)
 
 #### Vocabulary (1)
 
@@ -116,80 +117,49 @@ The provider's domain terms, defined.
 
 - [NYCU Dataverse API Vocabulary](https://apis.io/vocabularies/nycu/nycu-vocabulary/)
 
-#### Examples (4)
+#### Examples (2)
 
 Example requests and responses.
 
-- [Moved to /providers/nycu/](https://apis.io/examples/nycu/nycu-info-version-example/)
-- [Nycu Oauth Profile Example](https://apis.io/examples/nycu/nycu-oauth-profile-example/)
-- [Nycu Oauth Token Example](https://apis.io/examples/nycu/nycu-oauth-token-example/)
-- [Moved to /providers/nycu/](https://apis.io/examples/nycu/nycu-search-example/)
+- [National Yang Ming Chiao Tung University Oauth Profile Example](https://apis.io/examples/nycu/nycu-oauth-profile-example/)
+- [National Yang Ming Chiao Tung University Oauth Token Example](https://apis.io/examples/nycu/nycu-oauth-token-example/)
 
-#### Collections (23)
-
-Postman and Open Collection request collections.
-
-- [Moved to /providers/nycu/](https://apis.io/collections/nycu/open-nycu-access-api/)
-- [Moved to /providers/nycu/](https://apis.io/collections/nycu/open-nycu-admin-api/)
-- [Moved to /providers/nycu/](https://apis.io/collections/nycu/open-nycu-batch-api/)
-- [Moved to /providers/nycu/](https://apis.io/collections/nycu/open-nycu-builtin-users-api/)
-- [Moved to /providers/nycu/](https://apis.io/collections/nycu/open-nycu-datasets-api/)
-- [Moved to /providers/nycu/](https://apis.io/collections/nycu/open-nycu-datatags-api/)
-- [Moved to /providers/nycu/](https://apis.io/collections/nycu/open-nycu-dataverses-api/)
-- [Moved to /providers/nycu/](https://apis.io/collections/nycu/open-nycu-edit-api/)
-- [Moved to /providers/nycu/](https://apis.io/collections/nycu/open-nycu-files-api/)
-- [Moved to /providers/nycu/](https://apis.io/collections/nycu/open-nycu-harvest-api/)
-- [Moved to /providers/nycu/](https://apis.io/collections/nycu/open-nycu-info-api/)
-- [Moved to /providers/nycu/](https://apis.io/collections/nycu/open-nycu-ingest-api/)
-- [Moved to /providers/nycu/](https://apis.io/collections/nycu/open-nycu-licenses-api/)
-- [Moved to /providers/nycu/](https://apis.io/collections/nycu/open-nycu-mail-api/)
-- [Moved to /providers/nycu/](https://apis.io/collections/nycu/open-nycu-meta-api/)
-- [Moved to /providers/nycu/](https://apis.io/collections/nycu/open-nycu-metadatablocks-api/)
-- [Moved to /providers/nycu/](https://apis.io/collections/nycu/open-nycu-mydata-api/)
-- [Moved to /providers/nycu/](https://apis.io/collections/nycu/open-nycu-notifications-api/)
-- [Moved to /providers/nycu/](https://apis.io/collections/nycu/open-nycu-pids-api/)
-- [Moved to /providers/nycu/](https://apis.io/collections/nycu/open-nycu-roles-api/)
-- [Moved to /providers/nycu/](https://apis.io/collections/nycu/open-nycu-search-api/)
-- [Moved to /providers/nycu/](https://apis.io/collections/nycu/open-nycu-users-api/)
-- [Moved to /providers/nycu/](https://apis.io/collections/nycu/open-nycu-workflows-api/)
-
-#### Governance rules (2)
+#### Governance rules (1)
 
 Spectral rulesets for the provider's contracts.
 
-- [Moved to /providers/nycu/](https://apis.io/rules/nycu/nycu-jsonschema-spectral-rules/)
 - [National Yang Ming Chiao Tung University API Rules](https://apis.io/rules/nycu/nycu-rules/)
 
 #### Security (2)
 
 Authentication, trust centre, and vulnerability disclosure.
 
-- [Nycu Authentication](https://apis.io/security/nycu/nycu-authentication/)
-- [Nycu Domain Security](https://apis.io/security/nycu/nycu-domain-security/)
+- [National Yang Ming Chiao Tung University Authentication](https://apis.io/security/nycu/nycu-authentication/)
+- [National Yang Ming Chiao Tung University Domain Security](https://apis.io/security/nycu/nycu-domain-security/)
 
 #### OAuth scopes (1)
 
 The permissions the API asks for.
 
-- [Nycu Scopes](https://apis.io/scopes/nycu/nycu-scopes/)
+- [National Yang Ming Chiao Tung University Scopes](https://apis.io/scopes/nycu/nycu-scopes/)
 
 #### Plans and pricing (1)
 
 Published plans, tiers and prices.
 
-- [Nycu Plans Pricing](https://apis.io/plans/nycu/nycu-plans-pricing/)
+- [National Yang Ming Chiao Tung University Plans Pricing](https://apis.io/plans/nycu/nycu-plans-pricing/)
 
 #### Rate limits (1)
 
 Published request limits.
 
-- [Nycu Rate Limits](https://apis.io/rate-limits/nycu/nycu-rate-limits/)
+- [National Yang Ming Chiao Tung University Rate Limits](https://apis.io/rate-limits/nycu/nycu-rate-limits/)
 
 #### FinOps (1)
 
 What the API costs to run, by operation.
 
-- [Nycu Finops](https://apis.io/finops/nycu/nycu-finops/)
+- [National Yang Ming Chiao Tung University Finops](https://apis.io/finops/nycu/nycu-finops/)
 
 ## Where to find this API
 
@@ -204,18 +174,18 @@ Links to the company's own pages. This repository publishes no copy of their spe
 
 ## API Evangelist rating
 
-**Kin Score 28.8** — thin · rubric 0.24.0 · scored 2026-10-17
+**Kin Score 28.7** — thin · rubric 0.30.0 · scored 2026-12-05
 
 | Facet | Score |
 |---|---|
 | Discoverability | 66.1 |
-| Contract quality | 19.1 |
+| Contract quality | 20.8 |
 | Contract governance | 7.6 |
-| Operational transparency | 7.9 |
+| Operational transparency | 9.5 |
 | Developer ergonomics | 42.9 |
-| Access clarity | 28.9 |
+| Access clarity | 29.8 |
 
-**Agent readiness 23.7** — agent-aware
+**Agent readiness 27.2** — agent-aware
 
 | Agent-readiness dimension | Result |
 |---|---|
@@ -226,7 +196,7 @@ Links to the company's own pages. This repository publishes no copy of their spe
 | Auth Clarity | negotiable (partial credit) |
 | Idempotency | — |
 | Error Semantics | — |
-| OpenAPI Examples | partial |
+| OpenAPI Examples | verified |
 | Rate Limit Signal | derived (partial credit) |
 | Event Surface Described | — |
 | Agent Skills | — |
@@ -238,8 +208,15 @@ Links to the company's own pages. This repository publishes no copy of their spe
 | Protected Resource Metadata | — |
 | Dynamic Client Registration | — |
 | Agentic Commerce | — |
+| Pagination Ratio | na |
+| Operation Distinctiveness | distinct |
+| MCP Tool Quality | na |
+| Onboarding Descriptor | — |
+| Dns Aid Index | na |
+| Markdown Negotiation | na |
+| Unattended Agent Grants | na |
 
-**Regulatory alignment 30.4** — Education & Research
+**Regulatory alignment 24.5** — Education & Research
 
 The rubric is published at [github.com/api-evangelist/kin-score](https://github.com/api-evangelist/kin-score). The per-check breakdown behind these numbers — which checks were earned, partial or missed — along with score history and how this provider compares to its peers, is available at [apis.io/providers/nycu/](https://apis.io/providers/nycu/).
 
